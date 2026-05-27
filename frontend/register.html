@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoApp — Registro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrapper" style="max-width:420px">
+
+    <header>
+        <div class="header-tag">// spring boot api</div>
+        <h1>todo<span>.</span>app</h1>
+    </header>
+
+    <div class="accent-line"></div>
+
+    <div class="form-card">
+        <div class="form-title">crear cuenta</div>
+        <div class="form-row">
+            <input type="text"     id="nombre"   placeholder="Nombre..." />
+            <input type="email"    id="email"    placeholder="Email..." />
+            <input type="password" id="password" placeholder="Contraseña (mín. 6 caracteres)..." />
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="registrar()">Registrarse</button>
+        </div>
+        <div style="margin-top:1rem; font-size:0.75rem; color:var(--muted);">
+            ¿Ya tienes cuenta?
+            <a href="login.html" style="color:var(--muted);">Inicia sesión</a>
+        </div>
+    </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+    if (localStorage.getItem('jwt')) window.location.href = 'index.html';
+
+    async function registrar() {
+        const nombre   = document.getElementById('nombre').value.trim();
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!nombre || !email || !password) {
+            mostrarToast('Rellena todos los campos', true); return;
+        }
+        if (password.length < 6) {
+            mostrarToast('La contraseña debe tener al menos 6 caracteres', true); return;
+        }
+
+        try {
+            const res = await fetch('http://localhost:8080/api/auth/registro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nombre, email, password })
+            });
+
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                mostrarToast(err.mensaje || 'Error al registrarse', true);
+                return;
+            }
+
+            const data = await res.json();
+            localStorage.setItem('jwt',    data.token);
+            localStorage.setItem('nombre', data.nombre);
+            localStorage.setItem('email',  data.email);
+            window.location.href = 'index.html';
+
+        } catch (e) {
+            mostrarToast('No se pudo conectar con el servidor', true);
+        }
+    }
+
+    let toastTimer;
+    function mostrarToast(msg, error = false) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.className = error ? 'error' : '';
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+</script>
+</body>
+</html>
