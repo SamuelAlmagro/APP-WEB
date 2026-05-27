@@ -1,4 +1,4 @@
-const API = 'http://localhost:8080/api/tareas';
+const API = 'https://app-web-production-fc97.up.railway.app/api/tareas';
 let filtroActual = 'all';
 
 // ── GUARD: redirigir a login si no hay token ──────────────────────────────────

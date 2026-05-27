@@ -53,7 +53,7 @@
         }
 
         try {
-            const res = await fetch('http://localhost:8080/api/auth/registro', {
+            const res = await fetch('https://app-web-production-fc97.up.railway.app/api/auth/registro', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ nombre, email, password })

@@ -177,7 +177,7 @@ Copia el ejemplo de arriba y rellena tus valores reales.
 mvn spring-boot:run
 ```
 
-El servidor arranca en `http://localhost:8080`. Hibernate creará las tablas automáticamente (`ddl-auto=update`).
+El servidor arranca en `https://app-web-production-fc97.up.railway.app`. Hibernate creará las tablas automáticamente (`ddl-auto=update`).
 
 **5. Abrir el frontend**
 
